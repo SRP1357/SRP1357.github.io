@@ -1,0 +1,133 @@
+:root {
+  /* Spacing grows smoothly with the width of the screen. */
+  --side: max(clamp(20px, 5vw, 96px), (100vw - 1440px) / 2, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --section: clamp(76px, 10vw, 168px);
+
+  /* Every tone comes from the photo. */
+  color-scheme: dark;
+  --bg: #161616;
+  --ink: #efefed;
+  --soft: #a6a6a3;
+  --line: #434341;
+  --year: #6f6f6c;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg) url(images/grain.png);
+  color: var(--ink);
+  font: clamp(17px, .3vw + 13.5px, 20px)/1.55 "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+ul { list-style: none; }
+a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: .25em; transition: text-decoration-color .2s; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+
+/* Opening: the photo fades into the page on every side */
+header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 94vh;
+  height: clamp(300px, 94svh, 1100px);
+  padding: 0 var(--side) clamp(20px, 5svh, 56px);
+  overflow: hidden;
+}
+header::before, header::after { content: ""; position: absolute; inset: 0; }
+header::before { bottom: 8px; background: linear-gradient(rgb(22 22 22 / .5), rgb(22 22 22 / .5)), url(images/backdrop.jpg) center / cover; }
+header::after { background: url(images/grain.png), linear-gradient(transparent 56%, var(--bg) 96%), linear-gradient(rgb(22 22 22 / .5), transparent 38%), linear-gradient(90deg, rgb(22 22 22 / .55), transparent 62%); }
+header picture {
+  position: absolute;
+  inset: 0 0 8px auto;
+  z-index: 0;
+  width: min(60vw, 1200px);
+  --fade: transparent, rgb(0 0 0 / .08) 6%, rgb(0 0 0 / .32) 13%, rgb(0 0 0 / .68) 20%, rgb(0 0 0 / .92) 27%, #000 33%;
+  -webkit-mask-image: linear-gradient(90deg, var(--fade));
+  mask-image: linear-gradient(90deg, var(--fade));
+}
+header img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; }
+h1, header .links { position: relative; z-index: 1; }
+h1 { font-size: 10.4vw; font-size: min(10.4vw, 21svh, 190px); line-height: .92; letter-spacing: -.05em; margin-left: -.05em; }
+h1 span { display: block; }
+.links { order: 1; display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 4.5vw, 28px); margin-top: clamp(8px, 2svh, 22px); }
+.links a { padding-block: 9px; }
+
+/* Sections */
+section { padding: var(--section) var(--side) 0; }
+h2 { font-size: clamp(36px, 5vw, 80px); line-height: 1; letter-spacing: -.045em; margin-left: -.04em; }
+h3, h4 { font-size: clamp(23px, 2.3vw, 36px); line-height: 1.2; letter-spacing: -.026em; }
+.date { color: var(--soft); word-spacing: .06em; }
+
+/* Experience: each year stays in view while you read through it */
+.year { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); column-gap: clamp(28px, 5vw, 90px); margin-top: clamp(40px, 5.5vw, 88px); padding-top: clamp(28px, 3vw, 48px); border-top: 1px solid var(--line); }
+.year > h3 { position: sticky; top: clamp(20px, 3vw, 48px); align-self: start; font-size: clamp(64px, 11vw, 184px); line-height: .8; letter-spacing: -.065em; margin-left: -.05em; padding-bottom: .1em; color: var(--year); }
+.year article + article { margin-top: clamp(44px, 5vw, 80px); }
+.role { margin-top: 8px; }
+.year .date + *, .schools .date + * { margin-top: 18px; }
+.year article { max-width: 46em; }
+.year li { color: #d3d3d0; }
+.year li + li { margin-top: 10px; }
+.year p + ul { margin-top: 10px; }
+
+/* After Experience the page turns light, then steps back down to the dark it opened with */
+#publications, #honors { padding-block: var(--section); color: #161616; }
+#publications { margin-top: var(--section); background: #d8d8d5 url(images/grain.png); --soft: #4f4f4c; --line: #b0b0ac; }
+#honors { background: #a2a29f url(images/grain.png); --soft: #333331; --line: #7f7f7c; }
+#education { --soft: #c2c2bf; position: relative; isolation: isolate; padding-bottom: calc(var(--section) * 1.5); }
+#education::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(images/grain.png), linear-gradient(var(--bg) 8%, rgb(22 22 22 / .62)), url(images/backdrop-end.jpg) center / cover; }
+
+/* Publications */
+.papers { margin-top: clamp(32px, 4.4vw, 72px); }
+.papers article { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 22px clamp(32px, 6vw, 110px); align-items: end; }
+.papers article + article { margin-top: clamp(32px, 3.6vw, 60px); padding-top: clamp(32px, 3.6vw, 60px); border-top: 1px solid var(--line); }
+.papers h3 { font-size: clamp(27px, 3.7vw, 60px); line-height: 1.08; letter-spacing: -.038em; }
+.keep { white-space: nowrap; }
+.papers p { color: var(--soft); }
+.papers .venue { color: inherit; font-weight: 600; }
+.papers p a { display: inline-block; padding-block: 9px; color: #161616; }
+
+/* Honors and awards: one after another beside the heading */
+#honors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); column-gap: clamp(28px, 5vw, 90px); }
+.awards h3 { font-size: clamp(27px, 3.2vw, 52px); letter-spacing: -.036em; line-height: 1.08; }
+.awards p { margin-top: 8px; color: var(--soft); }
+.awards article + article { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+
+/* Education: schools side by side */
+.schools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 5vw, 80px) clamp(28px, 5vw, 90px); margin-top: clamp(32px, 4.4vw, 72px); }
+.schools article { padding-top: clamp(20px, 2vw, 32px); border-top: 1px solid rgb(239 239 237 / .24); }
+.schools h3 + p { margin-top: 8px; }
+.schools .date ~ p { color: #d3d3d0; max-width: 38em; }
+.schools .date ~ p + p { margin-top: 12px; }
+
+/* Very wide screens: bring the photo in from the edge */
+@media (min-width: 2100px) {
+  header picture {
+    right: calc((100vw - 2000px) / 2);
+    -webkit-mask-image: linear-gradient(90deg, var(--fade), #000 72%, transparent);
+    mask-image: linear-gradient(90deg, var(--fade), #000 72%, transparent);
+  }
+}
+
+/* Upright phones and tablets: the photo fills the screen, with the name below the face */
+@media (orientation: portrait) {
+  header { height: 90vh; height: max(90svh, 460px); }
+  header picture { width: 100%; -webkit-mask-image: none; mask-image: none; }
+  header img { object-position: 45% 50%; transform: translateY(-9%); }
+  header::before { display: none; }
+  header::after { background: url(images/grain.png), linear-gradient(transparent 46%, rgb(22 22 22 / .72) 72%, var(--bg) 91%); }
+  h1 { font-size: 18vw; font-size: min(21vw, 13svh); }
+}
+
+@media (max-width: 700px) {
+  .year, .papers article, #honors, .schools { grid-template-columns: minmax(0, 1fr); }
+  .year > h3 { position: static; font-size: clamp(64px, 21vw, 110px); padding-bottom: 28px; }
+  .awards { margin-top: 28px; }
+}
