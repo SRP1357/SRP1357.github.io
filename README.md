@@ -21,6 +21,12 @@ Open `index.html`, find the section (they are marked `EXPERIENCE`, `PUBLICATIONS
       </article>
 ```
 
+To add a short description beside a name, in smaller grey text, use this heading:
+
+```html
+        <h4>Company <span class="whole about">(What it does)</span></h4>
+```
+
 For something you're still doing, use this date line. The month count updates by itself:
 
 ```html
